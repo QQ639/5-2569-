@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางทนายความอาสา — พฤษภาคม ๒๕๖๙</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #faf7f0;
+    --white: #ffffff;
+    --gray-100: #f4f4f6;
+    --gray-200: #e8e8ed;
+    --gray-400: #9b9bab;
+    --gray-600: #5a5a72;
+    --accent-blue: #1a3a6e;
+    --shadow: 0 4px 24px rgba(13,27,62,0.10);
+    --shadow-hover: 0 8px 32px rgba(13,27,62,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--accent-blue) 100%);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(201,168,76,0.04) 40px, rgba(201,168,76,0.04) 80px
+    );
+  }
+  .header-emblem {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+  .header h1 {
+    font-family: 'Sarabun', sans-serif;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    position: relative;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: var(--gold-light);
+    margin-top: 6px;
+    opacity: 0.9;
+    position: relative;
+  }
+  .gold-bar {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 16px auto 0;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    min-width: 100px;
+    flex: 1;
+    max-width: 160px;
+  }
+  .stat-num {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray-600);
+    margin-top: 4px;
+  }
+
+  /* SEARCH AREA */
+  .search-area {
+    padding: 20px 20px 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .search-box-wrap {
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--gray-400);
+    pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 14px 16px 14px 46px;
+    border: 2px solid var(--gray-200);
+    border-radius: 12px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow);
+  }
+  #searchInput:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.12);
+  }
+  #searchInput::placeholder { color: var(--gray-400); }
+
+  /* FILTER CHIPS */
+  .filter-wrap {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 12px;
+    color: var(--gray-600);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--navy); }
+  .chip.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  /* SORT */
+  .sort-wrap {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sort-btn {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--gray-600);
+  }
+  .sort-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+
+  /* RESULT COUNT */
+  .result-info {
+    max-width: 900px;
+    margin: 12px auto 0;
+    padding: 0 20px;
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+
+  /* TABLE */
+  .table-wrap {
+    max-width: 900px;
+    margin: 12px auto 40px;
+    padding: 0 20px;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .data-table thead {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .data-table th {
+    padding: 13px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .data-table th:hover { background: var(--accent-blue); }
+  .data-table th .sort-arrow { font-size: 10px; opacity: 0.6; margin-left: 4px; }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.12s;
+  }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #f0f4ff; }
+  .data-table td {
+    padding: 12px 14px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  .data-table td.day-cell {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    width: 50px;
+  }
+  .data-table td.name-cell {
+    font-weight: 500;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-klong   { background: #e8f4fd; color: #1565c0; }
+  .badge-phra    { background: #fce4ec; color: #b71c1c; }
+  .badge-court   { background: #e8f5e9; color: #1b5e20; }
+  .badge-samrong { background: #fff3e0; color: #e65100; }
+  .badge-chedi   { background: #f3e5f5; color: #6a1b9a; }
+
+  .phone-link {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .phone-link:hover { text-decoration: underline; color: var(--gold); }
+
+  mark {
+    background: #fff176;
+    color: var(--navy);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    display: none;
+  }
+  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { color: var(--gray-600); font-size: 15px; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; }
+    .data-table td { padding: 10px 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-emblem">สภาทนายความจังหวัดพระประแดง</div>
+  <h1>ตารางทนายความอาสา<br>ประจำเดือนพฤษภาคม ๒๕๖๙</h1>
+  <div class="header-sub">โครงการทนายความอาสาให้คำปรึกษากฎหมาย — ไม่คิดค่าใช้จ่าย</div>
+  <div class="gold-bar"></div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-num" id="statTotal">—</div>
+    <div class="stat-label">รายการทั้งหมด</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="statLawyers">—</div>
+    <div class="stat-label">ทนายความ</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">5</div>
+    <div class="stat-label">สถานที่</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="statShowing">—</div>
+    <div class="stat-label">ที่แสดงอยู่</div>
+  </div>
+</div>
+
+<div class="search-area">
+  <div class="search-box-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="ค้นหาชื่อทนาย, วันที่, สถานที่, เบอร์โทร...">
+  </div>
+
+  <div class="filter-wrap">
+    <span class="filter-label">สถานที่ :</span>
+    <button class="chip active" data-loc="all">ทั้งหมด</button>
+    <button class="chip" data-loc="บ้านคลองสวน">บ้านคลองสวน</button>
+    <button class="chip" data-loc="พระประแดง">พระประแดง</button>
+    <button class="chip" data-loc="ศาลจังหวัด">ศาลจังหวัด</button>
+    <button class="chip" data-loc="สำโรงใต้">สำโรงใต้</button>
+    <button class="chip" data-loc="พระสมุทรเจดีย์">พระสมุทรเจดีย์</button>
+  </div>
+
+  <div class="sort-wrap">
+    <span class="filter-label">เรียงตาม :</span>
+    <button class="sort-btn active" data-sort="day">วันที่</button>
+    <button class="sort-btn" data-sort="name">ชื่อ ก-ฮ</button>
+    <button class="sort-btn" data-sort="location">สถานที่</button>
+  </div>
+</div>
+
+<div class="result-info" id="resultInfo"></div>
+
+<div class="table-wrap">
+  <table class="data-table" id="dataTable">
+    <thead>
+      <tr>
+        <th>วันที่</th>
+        <th>รายชื่อทนายความ</th>
+        <th>สถานที่</th>
+        <th>เบอร์โทร</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="empty-state" id="emptyState">
+    <div class="icon">🔎</div>
+    <p>ไม่พบข้อมูลที่ตรงกับการค้นหา</p>
+  </div>
+</div>
+
+<script>
+const data = [
+  {"name":"นายโชคชัย คชเสนี","day":1,"date":"1 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"066-036-8888"},
+  {"name":"นายอุดม ทรัพย์สิทธิกุล","day":2,"date":"2 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-646-8411"},
+  {"name":"นายสาคร มนต์นำโชค","day":3,"date":"3 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"099-617-7391"},
+  {"name":"นายไพโรจน์ พุ่มเดช","day":4,"date":"4 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-547-6861"},
+  {"name":"นายหาญก้องภพสหรัฐ แสนปลื้ม","day":5,"date":"5 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"061-609-4884"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":6,"date":"6 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"098-922-2970"},
+  {"name":"นายประสพ ชุมศรี","day":7,"date":"7 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-919-0430"},
+  {"name":"นายเรืองกิตติ์ คงสบาย","day":8,"date":"8 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"085-152-1253"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":9,"date":"9 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"086-043-1997"},
+  {"name":"นางสาววิลาวัณย์ วัฒนวินิน","day":10,"date":"10 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"089-925-9969"},
+  {"name":"นายอุดม ทรัพย์สิทธิกุล","day":11,"date":"11 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-646-8411"},
+  {"name":"นายปรัชญา สมบูรณ์","day":12,"date":"12 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"098-957-0795"},
+  {"name":"นายสุวัฒน์ ชุมพร","day":13,"date":"13 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"093-365-4718"},
+  {"name":"นายสุริยะ คชเสนี","day":14,"date":"14 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"099-216-6888"},
+  {"name":"นายจิตติพงศ์ สะตะ","day":15,"date":"15 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"083-686-8175"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":16,"date":"16 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"080-232-9703"},
+  {"name":"นายวัลลภ จงรุ่งเรืองไสว","day":17,"date":"17 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"089-501-0165"},
+  {"name":"นายรุจิกร ไพรินทร์","day":18,"date":"18 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"089-128-1517"},
+  {"name":"นายถิราวุธ เพชรชนะ","day":19,"date":"19 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-682-3687"},
+  {"name":"นายโรจ จิรัชญาเจริญ","day":20,"date":"20 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"063-939-7829"},
+  {"name":"นางสาวธนัชพร จงรุ่งเรืองไสว","day":21,"date":"21 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"065-513-8570"},
+  {"name":"นายอนันตเดช ทิพเลิศ","day":22,"date":"22 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"080-610-5687"},
+  {"name":"นางจำรัส พลายสุขแสง","day":23,"date":"23 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"084-660-2012"},
+  {"name":"นายบพิธ ประโยชน์คุณากร","day":24,"date":"24 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"089-817-3231"},
+  {"name":"นายชัยวัฒน์ ตันติวัฒนวัลลภ","day":25,"date":"25 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"085-803-3978"},
+  {"name":"นายสำเริง น้อยวานิช","day":26,"date":"26 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-558-1198"},
+  {"name":"นายภานุวัฒน์ จุ้ยศิริ","day":27,"date":"27 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"086-505-0846"},
+  {"name":"นายเสรี ศรีสุนาครัว","day":28,"date":"28 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"080-620-2189"},
+  {"name":"พ.ต.อ.วิชัย ยุติธรรม","day":29,"date":"29 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-853-8587"},
+  {"name":"นายพุฒิ สมบูรณ์","day":30,"date":"30 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"081-665-7687"},
+  {"name":"นางจำรัส พลายสุขแสง","day":31,"date":"31 พฤษภาคม 2569","location":"บ้านคลองสวน","phone":"084-660-2012"},
+  {"name":"นายสุริยะ คชเสนี","day":1,"date":"1 พฤษภาคม 2569","location":"พระประแดง","phone":"099-216-6888"},
+  {"name":"นายชัยวัฒน์ ตันติวัฒนวัลลภ","day":2,"date":"2 พฤษภาคม 2569","location":"พระประแดง","phone":"085-803-3978"},
+  {"name":"นายสุริยะ คชเสนี","day":3,"date":"3 พฤษภาคม 2569","location":"พระประแดง","phone":"099-216-6888"},
+  {"name":"นายเสรี ศรีสุนาครัว","day":4,"date":"4 พฤษภาคม 2569","location":"พระประแดง","phone":"080-620-2189"},
+  {"name":"นายวัลลภ จงรุ่งเรืองไสว","day":5,"date":"5 พฤษภาคม 2569","location":"พระประแดง","phone":"089-501-0165"},
+  {"name":"นายปรัชญา สมบูรณ์","day":6,"date":"6 พฤษภาคม 2569","location":"พระประแดง","phone":"098-957-0795"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":7,"date":"7 พฤษภาคม 2569","location":"พระประแดง","phone":"086-043-1997"},
+  {"name":"นายอนันตเดช ทิพเลิศ","day":8,"date":"8 พฤษภาคม 2569","location":"พระประแดง","phone":"080-610-5687"},
+  {"name":"นายรุจิกร ไพรินทร์","day":9,"date":"9 พฤษภาคม 2569","location":"พระประแดง","phone":"089-128-1517"},
+  {"name":"นายไพโรจน์ พุ่มเดช","day":10,"date":"10 พฤษภาคม 2569","location":"พระประแดง","phone":"081-547-6861"},
+  {"name":"นายสุวัฒน์ ชุมพร","day":11,"date":"11 พฤษภาคม 2569","location":"พระประแดง","phone":"093-365-4718"},
+  {"name":"นายประสพ ชุมศรี","day":12,"date":"12 พฤษภาคม 2569","location":"พระประแดง","phone":"081-919-0430"},
+  {"name":"นายภานุวัฒน์ จุ้ยศิริ","day":13,"date":"13 พฤษภาคม 2569","location":"พระประแดง","phone":"086-505-0846"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":14,"date":"14 พฤษภาคม 2569","location":"พระประแดง","phone":"098-922-2970"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":15,"date":"15 พฤษภาคม 2569","location":"พระประแดง","phone":"080-232-9703"},
+  {"name":"นายจิตติพงศ์ สะตะ","day":16,"date":"16 พฤษภาคม 2569","location":"พระประแดง","phone":"083-686-8175"},
+  {"name":"นายสุริยะ คชเสนี","day":17,"date":"17 พฤษภาคม 2569","location":"พระประแดง","phone":"099-216-6888"},
+  {"name":"นางสาวธนัชพร จงรุ่งเรืองไสว","day":18,"date":"18 พฤษภาคม 2569","location":"พระประแดง","phone":"065-513-8570"},
+  {"name":"นายสำเริง น้อยวานิช","day":19,"date":"19 พฤษภาคม 2569","location":"พระประแดง","phone":"081-558-1198"},
+  {"name":"นายชัยวัฒน์ ตันติวัฒนวัลลภ","day":20,"date":"20 พฤษภาคม 2569","location":"พระประแดง","phone":"085-803-3978"},
+  {"name":"นายสุริยะ คชเสนี","day":21,"date":"21 พฤษภาคม 2569","location":"พระประแดง","phone":"099-216-6888"},
+  {"name":"นายเรืองกิตติ์ คงสบาย","day":22,"date":"22 พฤษภาคม 2569","location":"พระประแดง","phone":"085-152-1253"},
+  {"name":"นายโรจ จิรัชญาเจริญ","day":23,"date":"23 พฤษภาคม 2569","location":"พระประแดง","phone":"063-939-7829"},
+  {"name":"นางสาววิลาวัณย์ วัฒนวินิน","day":24,"date":"24 พฤษภาคม 2569","location":"พระประแดง","phone":"089-925-9969"},
+  {"name":"นายสมบูรณ์ ปราบใหญ่","day":25,"date":"25 พฤษภาคม 2569","location":"พระประแดง","phone":"089-303-4044"},
+  {"name":"นายถิราวุธ เพชรชนะ","day":26,"date":"26 พฤษภาคม 2569","location":"พระประแดง","phone":"081-682-3687"},
+  {"name":"พ.ต.อ.วิชัย ยุติธรรม","day":27,"date":"27 พฤษภาคม 2569","location":"พระประแดง","phone":"081-853-8587"},
+  {"name":"นายพุฒิ สมบูรณ์","day":28,"date":"28 พฤษภาคม 2569","location":"พระประแดง","phone":"081-665-7687"},
+  {"name":"ว่าที่ร้อยตรีวีรวัชร์ รักษ์นิธิวงศ์","day":29,"date":"29 พฤษภาคม 2569","location":"พระประแดง","phone":"080-276-7555"},
+  {"name":"นางจำรัส พลายสุขแสง","day":30,"date":"30 พฤษภาคม 2569","location":"พระประแดง","phone":"084-660-2012"},
+  {"name":"นายบพิธ ประโยชน์คุณากร","day":31,"date":"31 พฤษภาคม 2569","location":"พระประแดง","phone":"089-817-3231"},
+  {"name":"นายหาญก้องภพสหรัฐ แสนปลื้ม","day":1,"date":"1 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"061-609-4884"},
+  {"name":"นายอนันตเดช ทิพเลิศ","day":5,"date":"5 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"080-610-5687"},
+  {"name":"นายสุวัฒน์ ชุมพร","day":6,"date":"6 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"093-365-4718"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":7,"date":"7 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"098-165-6465"},
+  {"name":"นายรุจิกร ไพรินทร์","day":8,"date":"8 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"089-128-1517"},
+  {"name":"นายสมบูรณ์ ปราบใหญ่","day":11,"date":"11 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"089-303-4044"},
+  {"name":"นายวัลลภ จงรุ่งเรืองไสว","day":12,"date":"12 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"089-501-0165"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":14,"date":"14 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"086-043-1997"},
+  {"name":"นายสุริยะ คชเสนี","day":15,"date":"15 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"099-216-6888"},
+  {"name":"นายโรจ จิรัชญาเจริญ","day":18,"date":"18 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"063-939-7829"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":19,"date":"19 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"098-922-2970"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":20,"date":"20 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"080-938-6461"},
+  {"name":"นายสำเริง น้อยวานิช","day":21,"date":"21 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"081-558-1198"},
+  {"name":"นายรุจิกร ไพรินทร์","day":22,"date":"22 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"089-128-1517"},
+  {"name":"นางจำรัส พลายสุขแสง","day":25,"date":"25 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"084-660-2012"},
+  {"name":"พ.ต.อ.วิชัย ยุติธรรม","day":26,"date":"26 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"081-833-8587"},
+  {"name":"นายเสรี ศรีสุนาครัว","day":27,"date":"27 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"080-620-2189"},
+  {"name":"นายเรืองกิตติ์ คงสบาย","day":28,"date":"28 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"085-152-1253"},
+  {"name":"นายพุฒิ สมบูรณ์","day":29,"date":"29 พฤษภาคม 2569","location":"ศาลจังหวัด","phone":"081-665-7687"},
+  {"name":"นายสมบูรณ์ ปราบใหญ่","day":1,"date":"1 พฤษภาคม 2569","location":"สำโรงใต้","phone":"089-303-4044"},
+  {"name":"นายปรัชญา สมบูรณ์","day":2,"date":"2 พฤษภาคม 2569","location":"สำโรงใต้","phone":"098-957-0795"},
+  {"name":"นายไพโรจน์ พุ่มเดช","day":3,"date":"3 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-547-6861"},
+  {"name":"นายโชคชัย คชเสนี","day":4,"date":"4 พฤษภาคม 2569","location":"สำโรงใต้","phone":"066-036-8888"},
+  {"name":"นายสุวัฒน์ ชุมพร","day":5,"date":"5 พฤษภาคม 2569","location":"สำโรงใต้","phone":"093-365-4718"},
+  {"name":"นายภานุวัฒน์ จุ้ยศิริ","day":6,"date":"6 พฤษภาคม 2569","location":"สำโรงใต้","phone":"086-505-0846"},
+  {"name":"นายอนันตเดช ทิพเลิศ","day":7,"date":"7 พฤษภาคม 2569","location":"สำโรงใต้","phone":"080-610-5687"},
+  {"name":"นายประสพ ชุมศรี","day":8,"date":"8 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-919-0430"},
+  {"name":"ว่าที่ร้อยตรีวีรวัชร์ รักษ์นิธิวงศ์","day":9,"date":"9 พฤษภาคม 2569","location":"สำโรงใต้","phone":"080-276-7555"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":10,"date":"10 พฤษภาคม 2569","location":"สำโรงใต้","phone":"086-043-1997"},
+  {"name":"นางสาววิลาวัณย์ วัฒนวินิน","day":11,"date":"11 พฤษภาคม 2569","location":"สำโรงใต้","phone":"089-925-9969"},
+  {"name":"นายหาญก้องภพสหรัฐ แสนปลื้ม","day":12,"date":"12 พฤษภาคม 2569","location":"สำโรงใต้","phone":"061-609-4884"},
+  {"name":"นายรุจิกร ไพรินทร์","day":13,"date":"13 พฤษภาคม 2569","location":"สำโรงใต้","phone":"089-128-1517"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":14,"date":"14 พฤษภาคม 2569","location":"สำโรงใต้","phone":"080-232-9703"},
+  {"name":"นายรุจิกร ไพรินทร์","day":15,"date":"15 พฤษภาคม 2569","location":"สำโรงใต้","phone":"089-128-1517"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":16,"date":"16 พฤษภาคม 2569","location":"สำโรงใต้","phone":"086-043-1997"},
+  {"name":"นายเสรี ศรีสุนาครัว","day":17,"date":"17 พฤษภาคม 2569","location":"สำโรงใต้","phone":"080-620-2189"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":18,"date":"18 พฤษภาคม 2569","location":"สำโรงใต้","phone":"098-922-2970"},
+  {"name":"นายโรจ จิรัชญาเจริญ","day":19,"date":"19 พฤษภาคม 2569","location":"สำโรงใต้","phone":"063-939-7829"},
+  {"name":"พ.ต.อ.วิชัย ยุติธรรม","day":20,"date":"20 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-853-8587"},
+  {"name":"นายเรืองกิตติ์ คงสบาย","day":21,"date":"21 พฤษภาคม 2569","location":"สำโรงใต้","phone":"085-152-1253"},
+  {"name":"นายสุริยะ คชเสนี","day":22,"date":"22 พฤษภาคม 2569","location":"สำโรงใต้","phone":"099-216-6888"},
+  {"name":"นายจิตติพงศ์ สะตะ","day":23,"date":"23 พฤษภาคม 2569","location":"สำโรงใต้","phone":"083-686-8175"},
+  {"name":"นายวัลลภ จงรุ่งเรืองไสว","day":24,"date":"24 พฤษภาคม 2569","location":"สำโรงใต้","phone":"089-501-0165"},
+  {"name":"นางสาวธนัชพร จงรุ่งเรืองไสว","day":25,"date":"25 พฤษภาคม 2569","location":"สำโรงใต้","phone":"065-513-8570"},
+  {"name":"นายโชคชัย คชเสนี","day":26,"date":"26 พฤษภาคม 2569","location":"สำโรงใต้","phone":"066-036-8888"},
+  {"name":"นายชัยวัฒน์ ตันติวัฒนวัลลภ","day":27,"date":"27 พฤษภาคม 2569","location":"สำโรงใต้","phone":"085-803-3978"},
+  {"name":"นางจำรัส พลายสุขแสง","day":28,"date":"28 พฤษภาคม 2569","location":"สำโรงใต้","phone":"084-660-2012"},
+  {"name":"นายถิราวุธ เพชรชนะ","day":29,"date":"29 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-682-3687"},
+  {"name":"นายสำเริง น้อยวานิช","day":30,"date":"30 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-558-1198"},
+  {"name":"นายพุฒิ สมบูรณ์","day":31,"date":"31 พฤษภาคม 2569","location":"สำโรงใต้","phone":"081-665-7687"},
+  {"name":"นางสาวธนัชพร จงรุ่งเรืองไสว","day":1,"date":"1 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"065-513-8570"},
+  {"name":"นายไพโรจน์ พุ่มเดช","day":2,"date":"2 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"086-569-3483"},
+  {"name":"นางสาววิลาวัณย์ วัฒนวินิน","day":3,"date":"3 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"089-925-9969"},
+  {"name":"นายสุวัฒน์ ชุมพร","day":4,"date":"4 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"093-365-4718"},
+  {"name":"นางสาวสุนันทา ลิ้มศิริ","day":5,"date":"5 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"086-043-1997"},
+  {"name":"นายประสพ ชุมศรี","day":6,"date":"6 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-919-0430"},
+  {"name":"นายเสรี ศรีสุนาครัว","day":7,"date":"7 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"080-620-2189"},
+  {"name":"นายภานุวัฒน์ จุ้ยศิริ","day":8,"date":"8 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"086-505-0846"},
+  {"name":"นายจิตติพงศ์ สะตะ","day":9,"date":"9 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"083-686-8175"},
+  {"name":"นายสาคร มนต์นำโชค","day":10,"date":"10 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"099-617-7391"},
+  {"name":"นายบพิธ ประโยชน์คุณากร","day":11,"date":"11 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"089-817-3231"},
+  {"name":"นายพลสิทธิ์ อมรินทร์เทวา","day":12,"date":"12 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"098-922-2970"},
+  {"name":"นายถิราวุธ เพชรชนะ","day":13,"date":"13 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-682-3687"},
+  {"name":"นายสำเริง น้อยวานิช","day":14,"date":"14 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-558-1198"},
+  {"name":"นายอนันตเดช ทิพเลิศ","day":15,"date":"15 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"080-610-5687"},
+  {"name":"นายรุจิกร ไพรินทร์","day":16,"date":"16 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"089-128-1517"},
+  {"name":"ว่าที่ร้อยตรีวีรวัชร์ รักษ์นิธิวงศ์","day":17,"date":"17 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"080-276-7555"},
+  {"name":"นายสมบูรณ์ ปราบใหญ่","day":18,"date":"18 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"089-303-4044"},
+  {"name":"นายหาญก้องภพสหรัฐ แสนปลื้ม","day":19,"date":"19 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"061-609-4884"},
+  {"name":"นายโชคชัย คชเสนี","day":20,"date":"20 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"066-036-8888"},
+  {"name":"นายโรจ จิรัชญาเจริญ","day":21,"date":"21 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"063-939-7829"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":22,"date":"22 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"080-938-6461"},
+  {"name":"นางสาววิลาวัณย์ วัฒนวินิน","day":23,"date":"23 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"089-925-9969"},
+  {"name":"นางจำรัส พลายสุขแสง","day":24,"date":"24 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"084-660-2012"},
+  {"name":"พ.ต.อ.วิชัย ยุติธรรม","day":25,"date":"25 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-833-8587"},
+  {"name":"นายปรัชญา สมบูรณ์","day":26,"date":"26 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"098-957-0795"},
+  {"name":"นายพุฒิ สมบูรณ์","day":27,"date":"27 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-665-7687"},
+  {"name":"นายอุดม ทรัพย์สิทธิกุล","day":28,"date":"28 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"081-646-8411"},
+  {"name":"นายเรืองกิตติ์ คงสบาย","day":29,"date":"29 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"085-152-1253"},
+  {"name":"นายโชตินันท์ แช่มอุษา","day":30,"date":"30 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"080-938-6461"},
+  {"name":"นายสุริยะ คชเสนี","day":31,"date":"31 พฤษภาคม 2569","location":"พระสมุทรเจดีย์","phone":"099-216-6888"}
+];
+
+const locBadge = {
+  'บ้านคลองสวน': 'badge-klong',
+  'พระประแดง':   'badge-phra',
+  'ศาลจังหวัด':  'badge-court',
+  'สำโรงใต้':    'badge-samrong',
+  'พระสมุทรเจดีย์': 'badge-chedi'
+};
+
+let currentLoc = 'all';
+let currentSort = 'day';
+let currentSearch = '';
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function render() {
+  let q = currentSearch.trim().toLowerCase();
+  let filtered = data.filter(r => {
+    const locOk = currentLoc === 'all' || r.location === currentLoc;
+    const searchOk = !q || [r.name, r.date, r.location, r.phone].join(' ').toLowerCase().includes(q);
+    return locOk && searchOk;
+  });
+
+  if (currentSort === 'day') filtered.sort((a,b) => a.day - b.day || a.location.localeCompare(b.location));
+  else if (currentSort === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name, 'th'));
+  else if (currentSort === 'location') filtered.sort((a,b) => a.location.localeCompare(b.location, 'th') || a.day - b.day);
+
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map(r => `
+      <tr>
+        <td class="day-cell">${r.day}</td>
+        <td class="name-cell">${highlight(r.name, q)}</td>
+        <td><span class="badge ${locBadge[r.location] || ''}">${highlight(r.location, q)}</span></td>
+        <td><a class="phone-link" href="tel:${r.phone}">${highlight(r.phone, q)}</a></td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('resultInfo').textContent =
+    q || currentLoc !== 'all'
+      ? `แสดง ${filtered.length} รายการ จากทั้งหมด ${data.length} รายการ`
+      : `ทั้งหมด ${data.length} รายการ`;
+
+  document.getElementById('statShowing').textContent = filtered.length;
+}
+
+// Init stats
+const uniqueNames = new Set(data.map(d => d.name.replace(/^(นาย|นางสาว|นาง|ว่าที่\s*ร\.ต\.|ว่าที่ร้อยตรี|พ\.ต\.อ\.|ทนาย)\s*/,'').trim()));
+document.getElementById('statTotal').textContent = data.length;
+document.getElementById('statLawyers').textContent = uniqueNames.size;
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  render();
+});
+
+// Filter chips
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLoc = btn.dataset.loc;
+    render();
+  });
+});
+
+// Sort
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSort = btn.dataset.sort;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
